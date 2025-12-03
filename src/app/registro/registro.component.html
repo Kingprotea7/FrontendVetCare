@@ -1,0 +1,55 @@
+<div class="register-container d-flex justify-content-center align-items-center vh-100">
+  <div class="card register-card shadow-lg p-4">
+    <div class="text-center mb-4">
+      <img src="assets/logo-vet.png" alt="Logo Veterinaria" class="register-logo mb-2">
+      <h3 class="fw-bold text-primary">Crear Cuenta</h3>
+      <p class="text-muted">Registra un nuevo usuario para Happy Pets system🐾</p>
+    </div>
+    <form #registerForm="ngForm" (ngSubmit)="onSubmit(registerForm)">
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Nombre Completo</label>
+        <input type="text" class="form-control" name="nombre" [(ngModel)]="nombre" placeholder="Ej. María López"
+          required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label fw-semibold">DNI</label>
+        <input type="text" class="form-control" name="dni" [(ngModel)]="dni" placeholder="Ej. 12345678" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Teléfono</label>
+        <input type="text" class="form-control" name="telefono" [(ngModel)]="telefono" placeholder="Ej. 987654321"
+          required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Correo Electrónico</label>
+        <input type="email" class="form-control" name="correo" [(ngModel)]="correo" placeholder="Ej. maria@correo.com"
+          required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Nombre de Usuario</label>
+        <input type="text" class="form-control" name="usuario" [(ngModel)]="usuario" placeholder="Ej. maria123"
+          required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Ciudad</label>
+        <input type="text" class="form-control" name="usuario" [(ngModel)]="ciudad" placeholder="tacna" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Contraseña</label>
+        <input type="password" class="form-control" name="clave" [(ngModel)]="clave" placeholder="********" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Confirmar Contraseña</label>
+        <input type="password" class="form-control" name="confirmarClave" [(ngModel)]="confirmarClave"
+          placeholder="********" required>
+      </div>
+      <button type="submit" class="btn btn-primary w-100 mt-3">Registrar</button>
+      <div class="text-center mt-3">
+        <p class="text-muted mb-0">
+          ¿Ya tienes una cuenta?
+          <a routerLink="/login" class="text-primary fw-semibold">Inicia sesión</a>
+        </p>
+      </div>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,18 @@
+/* Estructura general del layout */
+.layout-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh; /* Ocupa toda la altura de la pantalla */
+}
+
+/* Contenido principal */
+.main-content {
+  flex: 1; /* Empuja el footer hacia abajo */
+  padding: 2rem;
+  background-color: #f8f9fa;
+}
+
+/* Asegura que el footer esté abajo incluso con poco contenido */
+app-footer {
+  flex-shrink: 0;
+}

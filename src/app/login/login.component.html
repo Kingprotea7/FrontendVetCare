@@ -1,0 +1,23 @@
+<div class="login-container">
+  <div class="login-box">
+    <img src="/src/assets/lorito.png" alt="Lorito Veterinario" class="login-parrot-logo">
+    <h2>Iniciar sesión</h2>
+    <form (ngSubmit)="onSubmit(loginForm)" #loginForm="ngForm">
+      <div class="textbox">
+        <input type="text" placeholder="Usuario" name="usuario" [(ngModel)]="usuario" required>
+      </div>
+      <div class="textbox">
+        <input type="password" placeholder="Contraseña" name="clave" [(ngModel)]="clave" required>
+      </div>
+      <div *ngIf="errorMessage" class="error-message">{{ errorMessage }}</div>
+
+      <div class="button-container">
+        <button type="submit" [disabled]="!loginForm.form.valid">Entrar</button>
+      </div>
+      <div class="links">
+        <a href="#">¿Olvidaste tu contraseña?</a>
+        <a href="#">Crear una cuenta</a>
+      </div>
+    </form>
+  </div>
+</div>

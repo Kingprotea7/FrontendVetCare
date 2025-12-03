@@ -1,0 +1,101 @@
+/* Fondo general */
+:host {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  height: 100vh;
+  background-color: #f1f1f1;
+}
+
+/* Contenedor principal */
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+/* Caja de login */
+.login-box {
+  background-color: #fff;
+  padding: 40px;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+
+  /* 👇 Aquí le damos el margen superior */
+  margin-top: 320px; /* <-- ajusta este valor para moverlo más abajo o más arriba */
+}
+
+/* Título */
+h2 {
+  margin-bottom: 25px;
+  color: #333;
+  font-size: 24px;
+}
+
+/* Campos de texto */
+.textbox {
+  margin-bottom: 20px;
+}
+
+.textbox input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 16px;
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+.textbox input:focus {
+  border-color: #007bff;
+}
+
+/* Botón */
+.button-container button {
+  width: 100%;
+  padding: 12px;
+  background-color: #007bff;
+  border: none;
+  border-radius: 6px;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.button-container button:hover {
+  background-color: #0056b3;
+}
+
+/* Enlaces */
+.links {
+  margin-top: 15px;
+}
+
+.links a {
+  color: #007bff;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.links a:hover {
+  text-decoration: underline;
+}
+
+/* Responsividad */
+@media (max-width: 600px) {
+  .login-box {
+    padding: 25px;
+    margin-top: 300px;
+    max-width: 90%;
+  }
+
+  h2 {
+    font-size: 20px;
+  }
+}

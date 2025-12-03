@@ -1,0 +1,59 @@
+<div class="container mt-4">
+  <h2 class="text-center mb-4">Gestión de Citas</h2>
+
+  <div class="card p-3 mb-4">
+    <h5>Registrar nueva cita</h5>
+    <form (ngSubmit)="registrarCita()">
+
+      <div class="row">
+        <!-- SELECT CLIENTE -->
+        <div class="col-md-4 mb-3">
+          <label for="clienteId">Paciente</label>
+          <select id="clienteId" class="form-control" [(ngModel)]="nuevaCita.clienteId" name="clienteId" required>
+            <option value="">Seleccione un paciente</option>
+            <option *ngFor="let c of clientes" [value]="c.id">{{ c.nombre }}</option>
+          </select>
+        </div>
+
+        <!-- SELECT MASCOTAS -->
+        <div class="col-md-4 mb-3">
+          <label for="mascotaId">Nombre de la Mascota</label>
+        <select id="mascotaId" class="form-control" [(ngModel)]="nuevaCita.mascotaId" name="mascotaId" required>
+          <option value="">Seleccione una mascota</option>
+          <option *ngFor="let m of mascotas" [value]="m.id">
+            {{ m.nombre }} (Cliente ID: {{ m.idCliente }})
+          </option>
+        </select>
+
+        </div>
+
+        <!-- ASUNTO -->
+        <div class="col-md-4 mb-3">
+          <label for="asunto">Asunto</label>
+          <input type="text" id="asunto" class="form-control" [(ngModel)]="nuevaCita.asunto" name="asunto"
+            placeholder="Motivo de la cita" required />
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-4 mb-3">
+          <label for="fecha">Fecha</label>
+          <input type="date" id="fecha" class="form-control" [(ngModel)]="nuevaCita.fecha" name="fecha" required />
+        </div>
+
+        <div class="col-md-4 mb-3">
+          <label for="hora">Hora</label>
+          <input type="time" id="hora" class="form-control" [(ngModel)]="nuevaCita.hora" name="hora" required />
+        </div>
+
+        <div class="col-md-4 mb-3">
+          <label for="notas">Observaciones</label>
+          <input type="text" id="notas" class="form-control" [(ngModel)]="nuevaCita.notas" name="notas"
+            placeholder="Comentarios adicionales" />
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary">Registrar Cita</button>
+    </form>
+  </div>
+</div>

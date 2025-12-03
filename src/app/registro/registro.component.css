@@ -1,0 +1,48 @@
+.register-container {
+  background: linear-gradient(135deg, #e8f5e9, #f1f8e9);
+}
+
+.register-card {
+  width: 100%;
+  max-width: 420px;
+  border-radius: 15px;
+  background-color: #ffffff;
+}
+
+.register-logo {
+  width: 70px;
+  height: 70px;
+}
+
+.form-control {
+  border-radius: 10px;
+  border: 1px solid #dcdcdc;
+  transition: all 0.3s ease;
+}
+
+.form-control:focus {
+  border-color: #43a047;
+  box-shadow: 0 0 5px rgba(67, 160, 71, 0.3);
+}
+
+.btn-primary {
+  background-color: #43a047;
+  border: none;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+  background-color: #2e7d32;
+}
+
+.text-primary {
+  color: #2e7d32 !important;
+}
+
+@media (max-width: 768px) {
+  .register-card {
+    margin: 0 15px;
+    padding: 25px;
+  }
+}

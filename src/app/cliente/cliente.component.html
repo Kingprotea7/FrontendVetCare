@@ -1,0 +1,95 @@
+<div class="container mt-4">
+  <h2 class="text-center mb-4">Gestión de Clientes</h2>
+
+  <!-- FORMULARIO DE REGISTRO -->
+  <div class="card p-3 mb-4">
+    <h5>Registrar nuevo cliente</h5>
+    <form (ngSubmit)="registrarCliente()">
+      <div class="row">
+        <div class="col-md-4 mb-3">
+          <label>Nombre</label>
+          <input type="text" class="form-control" [(ngModel)]="nuevoCliente.nombre" name="nombre" required>
+        </div>
+        <div class="col-md-4 mb-3">
+          <label>DNI</label>
+          <input type="text" class="form-control" [(ngModel)]="nuevoCliente.dni" name="dni" required>
+        </div>
+        <div class="col-md-4 mb-3">
+          <label>Teléfono</label>
+          <input type="text" class="form-control" [(ngModel)]="nuevoCliente.telefono" name="telefono">
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <label>Correo</label>
+          <input type="email" class="form-control" [(ngModel)]="nuevoCliente.correo" name="correo">
+        </div>
+        <div class="col-md-6 mb-3">
+          <label>Dirección</label>
+          <input type="text" class="form-control" [(ngModel)]="nuevoCliente.direccion" name="direccion">
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary">Registrar</button>
+    </form>
+  </div>
+
+  <!-- LISTADO DE CLIENTES -->
+  <div class="container mt-4">
+    <h2>Listado de Clientes</h2>
+
+    <table class="table table-bordered table-striped">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nombre</th>
+          <th>DNI</th>
+          <th>Teléfono</th>
+          <th>Correo</th>
+          <th>Dirección</th>
+          <th>Mascotas</th>
+          <th>Estado</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (cliente of clientes; track cliente.id_cliente) {
+        <tr>
+          <td>{{ cliente.id_cliente }}</td>
+          <td>{{ cliente.nombre_cliente }}</td>
+          <td>{{ cliente.dni_cliente }}</td>
+          <td>{{ cliente.telefono_cliente }}</td>
+          <td>{{ cliente.correo_cliente }}</td>
+          <td>{{ cliente.direccion_cliente }}</td>
+          <td>
+            @if (cliente.mascotas && cliente.mascotas.length > 0) {
+            <ul>
+              @for (mascota of cliente.mascotas; track mascota) {
+              <li>{{ mascota }}</li>
+              }
+            </ul>
+            } @else {
+            <span>Sin mascotas</span>
+            }
+          </td>
+          <td class="text-center">
+            <span class="{{ cliente.activo ? 'text-primary' : 'text-danger' }}">
+              {{ cliente.activo ? 'Activo' : 'Inactivo' }}
+            </span>
+          </td>
+          <td class="text-center">
+            <button class="btn btn-warning btn-sm me-2" (click)="editarCliente(cliente)">
+              Editar
+            </button>
+            <button class="btn btn-sm {{ cliente.activo ? 'btn-danger' : 'btn-success' }}"
+              (click)="inhabilitarCliente(cliente.id_cliente, cliente.activo)">
+              {{ cliente.activo ? 'Inhabilitar' : 'Habilitar' }}
+            </button>
+          </td>
+        </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

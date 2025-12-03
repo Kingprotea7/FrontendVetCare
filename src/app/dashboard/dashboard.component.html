@@ -1,0 +1,39 @@
+<div class="container my-5">
+  <div class="card shadow-lg border-0 rounded-4 p-4">
+    <h2 class="text-center mb-4 text-success fw-bold">
+      🐾 Panel de Administración Veterinaria
+    </h2>
+
+
+    <ul class="nav nav-tabs justify-content-center mb-3">
+      @for (tab of tabs; track tab.id) {
+      <li class="nav-item">
+        <button class="nav-link" [class.active]="selectedTab === tab.id" (click)="selectTab(tab.id)">
+          {{ tab.icon }} {{ tab.label }}
+        </button>
+      </li>
+      }
+    </ul>
+
+    <!-- Contenido de pestañas -->
+    <div class="tab-content mt-4">
+      @switch (selectedTab) {
+      @case ('mascotas') {
+      <app-mascotas></app-mascotas>
+      }
+      @case ('usuarios') {
+<app-usuarios></app-usuarios>
+      }
+      @case ('clientes') {
+<app-cliente></app-cliente>
+      }
+      @case ('citas') {
+<app-citas></app-citas>
+      }
+      @case ('noticias') {
+
+      }
+      }
+    </div>
+  </div>
+</div>

@@ -1,0 +1,43 @@
+<div class="container mt-4">
+  <h2 class="text-center mb-4">Listado de Usuarios</h2>
+
+  <div class="card p-3">
+
+    @if (usuarios.length > 0) {
+    <table class="table table-bordered table-striped mb-0">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nombre</th>
+          <th>DNI</th>
+          <th>Teléfono</th>
+          <th>Correo</th>
+          <th>Usuario</th>
+          <th>Ciudad</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (u of usuarios; track u.id) {
+        <tr>
+          <td>{{ u.id }}</td>
+          <td>{{ u.nombre }}</td>
+          <td>{{ u.dni }}</td>
+          <td>{{ u.telefono }}</td>
+          <td>{{ u.correo }}</td>
+          <td>{{ u.usuario }}</td>
+          <td>{{ u.ciudad }}</td>
+          <td>
+            <button class="btn btn-sm btn-primary" (click)="editarUsuario(u)">Editar</button>
+            <button class="btn btn-sm btn-danger" (click)="eliminarUsuario(u.id)">Eliminar</button>
+          </td>
+        </tr>
+        }
+      </tbody>
+    </table>
+    } @else {
+    <p class="text-center text-muted">No hay usuarios registrados.</p>
+    }
+
+  </div>
+</div>
